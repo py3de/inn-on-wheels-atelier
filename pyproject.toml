@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atelier"
+version = "0.1.0"
+description = "Bespoke client intelligence for Inn on Wheels, a fictional luxury car brand"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "pydantic>=2.5",
+    "pyyaml>=6",
+    "duckdb>=1.0",
+    "faker>=24",
+]
+
+[project.optional-dependencies]
+postgres = ["sqlalchemy>=2", "psycopg[binary]>=3"]
+llm = ["anthropic>=0.40"]
+mlflow = ["mlflow>=2.10"]
+notebook = ["matplotlib>=3.8", "jupyter", "nbformat", "nbconvert"]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
