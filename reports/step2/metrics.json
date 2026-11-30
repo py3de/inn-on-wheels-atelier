@@ -1,0 +1,64 @@
+{
+  "ridge": {
+    "fit_seconds": 0.13216900825500488,
+    "rmsle": 0.3907237474042204,
+    "mae_eur": 38346.73093839314,
+    "median_ape": 0.263791117612579,
+    "conformal": {
+      "coverage_90": 0.9247842170160296,
+      "median_width_eur": 108504.32046421894
+    },
+    "conformal_by_tier": {
+      "coverage_90": 0.9118372379778051,
+      "median_width_eur": 112673.46878982897
+    }
+  },
+  "lightgbm": {
+    "fit_seconds": 0.804027795791626,
+    "rmsle": 0.37452160718652777,
+    "mae_eur": 35024.75065898624,
+    "median_ape": 0.2488940681624544,
+    "conformal": {
+      "coverage_90": 0.908138101109741,
+      "median_width_eur": 106447.62837011775
+    },
+    "conformal_by_tier": {
+      "coverage_90": 0.9087546239210851,
+      "median_width_eur": 108533.8065914542
+    }
+  },
+  "hierarchical_bayes": {
+    "fit_seconds": 52.210806369781494,
+    "rmsle": 0.39079792834276905,
+    "mae_eur": 38396.866565599325,
+    "median_ape": 0.264994822533418,
+    "conformal": {
+      "coverage_90": 0.9229346485819976,
+      "median_width_eur": 108239.21851471183
+    },
+    "conformal_by_tier": {
+      "coverage_90": 0.9099876695437731,
+      "median_width_eur": 112397.01027289586
+    },
+    "bayes_posterior_interval": {
+      "coverage_90": 0.9278668310727497,
+      "median_width_eur": 110920.46744473989
+    }
+  },
+  "private_office_coefficient": {
+    "effect_mean": 0.11157987860265584,
+    "effect_90_low": 0.08723861099790864,
+    "effect_90_high": 0.13590839859250048,
+    "note": "Adjusted for observed features only. Compare with the true effect in step 3."
+  },
+  "bayes_diagnostics": {
+    "max_r_hat": 1.0048010055744976,
+    "min_ess_bulk": 1207.7442576388971,
+    "divergences": 0
+  },
+  "split_sizes": {
+    "train": 4893,
+    "calibration": 813,
+    "test": 1622
+  }
+}

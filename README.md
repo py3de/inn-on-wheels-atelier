@@ -12,8 +12,8 @@ causal uplift models → an agentic copilot for client advisors.
 
 | Step | Status |
 |---|---|
-| 1. Simulated client world with known ground truth | ✅ done (this commit) |
-| 2. Small-data modelling with uncertainty (Bayesian + conformal) | planned |
+| 1. Simulated client world with known ground truth | ✅ done |
+| 2. Spend prediction with honest uncertainty (Bayesian + conformal) | ✅ done |
 | 3. Causal uplift: does a private-office visit *cause* higher spend? | planned |
 | 4. Client taste from advisor notes (NLP) | planned |
 | 5. Agentic advisor copilot with human-in-the-loop | planned |
@@ -25,6 +25,39 @@ causal uplift models → an agentic copilot for client advisors.
 Comparing visitors with non-visitors suggests a private-office visit adds **+28.6%** bespoke value.
 The true, planted effect is **+7.6%**. The rest is selection: richer, more engaged clients visit more
 *and* spend more anyway. Steps 2–3 must recover the true effect from observed data alone.
+
+## Step 2 results: predicting bespoke spend with honest uncertainty
+
+Three models predict the bespoke value of each new order from point-in-time SQL features (only data
+from *before* the order). Train 2022–2024, calibrate 2025 H1, test on the most recent year (1,622 orders).
+
+| Model | RMSLE | MAE (EUR) | 90% conformal coverage |
+|---|---|---|---|
+| Ridge | 0.391 | 38,347 | 92.5% |
+| **LightGBM** | **0.375** | **35,025** | 90.8% |
+| Hierarchical Bayes (PyMC) | 0.391 | 38,389 | 92.3% |
+
+![Learning curve](docs/step2_learning_curve.png)
+
+- **With plenty of data, trees win** (~9% lower error). **With little data, they don't:** below ~600 orders
+  (a new region, a new model launch) LightGBM's error rises sharply, ~30% worse at 150 orders, while the
+  regularised and pooled models stay stable.
+- **Honest intervals:** split conformal prediction gives 90% intervals that cover the truth 91–93% of the
+  time on unseen data. Per-tier (Mondrian) intervals fix under-coverage for typical clients but become
+  unreliable for the top tier, which has only ~100 calibration orders.
+- **The Bayesian model** is not more accurate than ridge here (the simulated world has almost no
+  region × model interaction to pool). Its value is uncertainty on every effect and results a business user
+  can read. Converged cleanly: r-hat ≤ 1.01, ESS ≥ 1,000, 0 divergences, after two fixes: sum-to-zero group
+  effects, and centred vs non-centred parameterisation chosen per group.
+
+![Regression vs truth](docs/step2_private_office_regression.png)
+
+**The bridge to step 3:** adjusting for everything the CRM records shrinks the naive private-office effect
+from +29% to +11%, but the 90% credible interval (+9% to +14%) **misses the true +8%**. What's left is
+confounding by things the CRM can't see. A precise-looking interval around a biased number is the trap
+step 3 addresses.
+
+Run: `python -m atelier.step2` (~3 min, or `--quick`), then `notebooks/02_spend_models.ipynb`.
 
 ## Why simulate?
 
@@ -57,8 +90,17 @@ something real to find.
 ```bash
 pip install -e ".[dev,notebook]"
 make data       # builds data/inn_on_wheels.duckdb in ~2 s
-make test       # 12 tests, incl. "randomised visits recover the true effect"
+make test       # 22 tests, incl. "randomised visits recover the true effect"
 make notebook   # runs notebooks/01_sanity_checks.ipynb
+make step2      # spend models + notebooks/02_spend_models.ipynb
+```
+
+**Windows (no `make`):**
+```powershell
+python -m atelier.sim.cli          # build the data
+python -m pytest -q                # tests (add -m "not slow" to skip the Bayesian fit)
+python -m atelier.step2            # step 2 models
+cd notebooks; python -m jupyter nbconvert --to notebook --execute --inplace 02_spend_models.ipynb
 ```
 
 Options:
@@ -81,8 +123,15 @@ src/atelier/sim/
   world.py                   builds everything; observed vs hidden tables; summary stats
   db.py                      DuckDB / PostgreSQL writer (hidden tables in a separate schema)
   cli.py                     command line
-tests/test_sim.py            schema, leakage, determinism, realism, causal ground-truth tests
+src/atelier/features.py      point-in-time features in SQL (DuckDB), time-based split
+src/atelier/models/
+  baselines.py               ridge and LightGBM
+  bayes.py                   hierarchical Bayesian model (PyMC + nutpie sampler)
+  conformal.py               split and Mondrian conformal prediction
+src/atelier/step2.py         runs step 2, writes reports/step2/
+tests/                       simulation tests + step 2 tests (leakage, conformal guarantee, models)
 notebooks/01_sanity_checks.ipynb
+notebooks/02_spend_models.ipynb
 docs/data_dictionary.md
 ```
 

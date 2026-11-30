@@ -14,6 +14,11 @@ dependencies = [
     "pyyaml>=6",
     "duckdb>=1.0",
     "faker>=24",
+    "scikit-learn>=1.4",
+    "lightgbm>=4.0",
+    "pymc>=5.16",
+    "arviz>=0.18",
+    "nutpie>=0.13",
 ]
 
 [project.optional-dependencies]
@@ -29,3 +34,5 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+markers = ["slow: fits the Bayesian model (~30 s); skip with -m 'not slow'"]
+filterwarnings = ["ignore::FutureWarning", "ignore::UserWarning"]
