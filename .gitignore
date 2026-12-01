@@ -7,3 +7,5 @@ data/*.duckdb.wal
 data/cache/
 mlruns/
 .env
+data/approved_invitations.jsonl
+reports/step5/*approved.jsonl

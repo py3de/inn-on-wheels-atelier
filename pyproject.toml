@@ -20,6 +20,8 @@ dependencies = [
     "arviz>=0.18",
     "nutpie>=0.13",
     "spacy>=3.7",
+    "langgraph>=0.2",
+    "streamlit>=1.40",
 ]
 
 [project.optional-dependencies]
