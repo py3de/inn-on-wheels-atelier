@@ -15,7 +15,7 @@ causal uplift models → an agentic copilot for client advisors.
 | 1. Simulated client world with known ground truth | ✅ done |
 | 2. Spend prediction with honest uncertainty (Bayesian + conformal) | ✅ done |
 | 3. Causal uplift: does a private-office visit *cause* higher spend, and for whom? | ✅ done |
-| 4. Client taste from advisor notes (NLP) | planned |
+| 4. Client taste from advisor notes (NLP) | ✅ done |
 | 5. Agentic advisor copilot with human-in-the-loop | planned |
 
 ## Step 1 headline result
@@ -58,7 +58,8 @@ confounding by things the CRM can't see. A precise-looking interval around a bia
 step 3 addresses.
 
 Run: `python -m atelier.step2` (~3 min, or `--quick`), then `notebooks/02_spend_models.ipynb
-notebooks/03_causal_uplift.ipynb`.
+notebooks/03_causal_uplift.ipynb
+notebooks/04_client_taste.ipynb`.
 
 ## Step 3 results: causal effect, uplift and targeting
 
@@ -95,7 +96,33 @@ Every method is graded against the hidden truth (+7.9%).
 All estimators (IPW, AIPW, double ML, S/T/X/DR-learners) are implemented from scratch in `src/atelier/causal/`
 and unit-tested on synthetic data with known effects.
 
-Run: `python -m atelier.step3` (~2–4 min), then `notebooks/03_causal_uplift.ipynb`.
+Run: `python -m atelier.step3` (~2–4 min), then `notebooks/03_causal_uplift.ipynb
+notebooks/04_client_taste.ipynb`.
+
+## Step 4 results: Client Taste Intelligence
+
+**Question:** taste isn't in the CRM, only in free-text advisor notes. Can we read it safely, and does it help?
+
+1. **Privacy first:** three-layer redaction (phone pattern, spaCy name recogniser, and a context rule such as
+   "Spouse + Name") removes personal data before any model sees a note. **< 0.1%** of names or numbers slip through;
+   0.5% of notes are over-redacted.
+2. **Theme detection, tested on wording never seen in training:**
+
+![Theme detection](docs/step4_theme_detection.png)
+
+   - **TF-IDF memorises phrases** and falls *below chance* on new wording; more labels make it worse.
+   - **Embeddings + labels** plateau at ~37%: 24 distinct training phrasings are too narrow.
+   - **Zero-shot (no labels at all)** does best: **48%** on unseen wording (chance 17%), 61% on all notes.
+3. **Client taste profiles** correlate 0.48 with the true taste. Even perfectly read notes only reach 0.68,
+   because most clients have just 1–5 notes.
+4. **Does taste improve targeting?** Using only notes written *before* each order: the ranking improves slightly,
+   but **not the euros** (€5.47M vs €5.52M, within noise). Perfect note reading would add **+€0.24M (+4%)**,
+   a measurable business case for a better note reader (an LLM, step 5).
+5. **Advisor briefs:** for each invited client, one or two bespoke design ideas with the redacted note as
+   evidence. 57% match one of the client's two strongest true themes (chance 33%). See `reports/step4/advisor_briefs.csv`.
+
+Run: `python -m spacy download en_core_web_md` (once), `python -m atelier.step4`, then
+`notebooks/04_client_taste.ipynb`.
 
 ## Why simulate?
 
@@ -128,11 +155,14 @@ something real to find.
 ```bash
 pip install -e ".[dev,notebook]"
 make data       # builds data/inn_on_wheels.duckdb in ~2 s
-make test       # 35 tests, incl. "randomised visits recover the true effect"
+make test       # 50 tests, incl. "randomised visits recover the true effect"
 make notebook   # runs notebooks/01_sanity_checks.ipynb
 make step2      # spend models + notebooks/02_spend_models.ipynb
 notebooks/03_causal_uplift.ipynb
+notebooks/04_client_taste.ipynb
 make step3      # causal analysis + notebooks/03_causal_uplift.ipynb
+notebooks/04_client_taste.ipynb
+make step4      # client taste from notes + notebooks/04_client_taste.ipynb
 ```
 
 **Windows (no `make`):**
@@ -141,9 +171,12 @@ python -m atelier.sim.cli          # build the data
 python -m pytest -q                # tests (add -m "not slow" to skip the Bayesian fit)
 python -m atelier.step2            # step 2 models
 python -m atelier.step3            # step 3 causal analysis
+python -m spacy download en_core_web_md   # once, for step 4
+python -m atelier.step4            # step 4 client taste from notes
 cd notebooks
 python -m jupyter nbconvert --to notebook --execute --inplace 02_spend_models.ipynb
 python -m jupyter nbconvert --to notebook --execute --inplace 03_causal_uplift.ipynb
+python -m jupyter nbconvert --to notebook --execute --inplace 04_client_taste.ipynb
 ```
 
 Options:
@@ -178,10 +211,18 @@ src/atelier/causal/
   cate.py                    S-, T-, X- and DR-learners (uplift)
   policy.py                  targeting curves and euro value of invitations
 src/atelier/step3.py         runs step 3, writes reports/step3/
+src/atelier/nlp/
+  pii.py                     redaction: phone pattern + spaCy names + context rule
+  embed.py                   spaCy word vectors (or a sentence-transformer, optional)
+  classify.py                zero-shot, TF-IDF and embedding theme classifiers
+  recommend.py               bespoke design ideas with evidence
+config/bespoke_catalogue.yaml  fictional design directions, three per theme
+src/atelier/step4.py         runs step 4, writes reports/step4/
 tests/                       simulation tests + step 2 tests (leakage, conformal guarantee, models)
 notebooks/01_sanity_checks.ipynb
 notebooks/02_spend_models.ipynb
 notebooks/03_causal_uplift.ipynb
+notebooks/04_client_taste.ipynb
 docs/data_dictionary.md
 ```
 

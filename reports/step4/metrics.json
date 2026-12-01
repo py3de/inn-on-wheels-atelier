@@ -1,0 +1,52 @@
+{
+  "embedder": "spacy-word-vectors",
+  "pii": {
+    "notes": 14966,
+    "notes_with_pii": 2298,
+    "leak_rate": {
+      "name": 0.0008539709649871904,
+      "phone": 0.0008873114463176575
+    },
+    "over_redaction_rate": 0.004657404483738554
+  },
+  "themes": {
+    "zero_shot_accuracy_all_notes": 0.6113858078310838,
+    "accuracy_unseen_wording": {
+      "TF-IDF + logistic regression | 30 labels": 0.17196984857581218,
+      "TF-IDF + logistic regression | 120 labels": 0.09759188846641319,
+      "TF-IDF + logistic regression | 600 labels": 0.038489760522980455,
+      "TF-IDF + logistic regression | 3000 labels": 0.062437462477486494,
+      "embeddings + logistic regression | 30 labels": 0.18304315922887068,
+      "embeddings + logistic regression | 120 labels": 0.3616836768727903,
+      "embeddings + logistic regression | 600 labels": 0.36722033219931954,
+      "embeddings + logistic regression | 3000 labels": 0.35948235608031487,
+      "zero-shot (no labels) | 0 labels": 0.48248949369621774
+    }
+  },
+  "profiles": {
+    "dominant_theme_accuracy": 0.4338,
+    "dominant_theme_accuracy_perfect_note_labels": 0.5962,
+    "corr_art_heritage": 0.47767009091980583,
+    "corr_art_heritage_perfect_note_labels": 0.6826455702583601,
+    "chance_dominant_theme": 0.16666666666666666
+  },
+  "uplift": {
+    "share_of_test_orders_with_prior_notes": 0.7083788209606987,
+    "CRM + perfect note labels [oracle]": {
+      "gain_eur_top20": 5762334.627429916,
+      "spearman_with_truth": 0.5647585877752269
+    },
+    "CRM + taste from notes": {
+      "gain_eur_top20": 5471611.289138667,
+      "spearman_with_truth": 0.4849798190695432
+    },
+    "CRM only (step 3)": {
+      "gain_eur_top20": 5520412.73636949,
+      "spearman_with_truth": 0.46775143037013783
+    }
+  },
+  "recommendations": {
+    "clients": 100,
+    "theme_in_true_top2": 0.5652173913043478
+  }
+}

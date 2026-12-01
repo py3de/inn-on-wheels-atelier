@@ -1,0 +1,201 @@
+note_id,client_id,date,text_redacted
+N000001,C00017,2022-01-01,Follows motor racing closely and asked about performance figures. Very pleasant conversation overall.
+N000002,C00565,2022-01-01,Owns several classic cars and restores them personally. Spouse [NAME] joined the call. Follow-up call scheduled.
+N000003,C00881,2022-01-01,"Avid golfer, asked about storage for clubs."
+N000004,C00898,2022-01-01,Travelling a lot this quarter. Asked for a two-tone finish inspired by a 1930s design.
+N000005,C01361,2022-01-01,"Avid golfer, asked about storage for clubs. Very pleasant conversation overall."
+N000006,C01421,2022-01-01,"Follows mtoor racing closely and asked about performance figures. No decision yet, wants to think it over."
+N000007,C02409,2022-01-01,Mentioned their late father's love of grand touring. Asked about delivery lead times.
+N000008,C02447,2022-01-01,Asked about sustainably sourced materials and natural leathers.
+N000009,C02852,2022-01-01,"Commission is a gift for a 25th wedding anniversary. No decision yet, wants to think it over."
+N000010,C02962,2022-01-01,Collects botanical prints; wants something calm and organic in the cabin. Asked about delivery lead times.
+N000011,C03526,2022-01-01,Asked for a two-tone finish inspired by a 1930s design. Prefers meetings in the morning.
+N000012,C03841,2022-01-01,"Very interested in the history of the marque and early coachbuilt cars. No decision yet, wants to think it over."
+N000013,C04006,2022-01-01,"Prefers a sportier, darker specification."
+N000014,C04274,2022-01-01,Follow-up call scheduled. Asked if an artist they sponsor could design a dashboard gallery piece.
+N000015,C04592,2022-01-01,Mentioned a passion for alpine gardens and wildflowers.
+N000016,C00557,2022-01-02,Celebrating the birth of a first grandchild this year. Spouse [NAME] joined the call.
+N000017,C00648,2022-01-02,Wants the car to be passed on to their daughter one day.
+N000018,C01301,2022-01-02,Interested in marquetry and one-off artisan commissions.
+N000019,C02008,2022-01-02,"Early adopter, keen to see digital features before anyone else. Asked about delivery lead times."
+N000020,C02910,2022-01-02,Very pleasant conversation overall. Wants a colour palette taken frmo a favourite painting.
+N000021,C03583,2022-01-02,Spoke at length about the coastline near their summer house. Travelling a lot this quarter.
+N000022,C00127,2022-01-03,Very pleasant conversation overall. Commission is a gift for a 25th wedding anniversary. Spouse [NAME] joined the call.
+N000023,C00848,2022-01-03,Prefers meetings in the morning. Visited the design studio and asked many questions about the colour lab.
+N000024,C01000,2022-01-03,Very interested in the history of the marque and early coachbuilt cars.
+N000025,C01034,2022-01-03,Spoke at length about the coastline near their summer house. Reach the assistant on [PHONE].
+N000026,C01531,2022-01-03,Mentioned their late father's love of grnad touring.
+N000027,C02804,2022-01-03,Travelling a lot this quarter. Wants seamless phone and smart-home integration.
+N000028,C02869,2022-01-03,Asked about sustainably sourced materials and natural leathers.
+N000029,C02974,2022-01-03,Reach the assistant on [PHONE]. Asked about sustainably sourced materials and natural leathers. Asked about delivery lead times.
+N000030,C03309,2022-01-03,Wanted to see archive drawings during the next visit.
+N000031,C04046,2022-01-03,Very pleasant conversation overall. Commission is a gift for a 25th wedding anniversary.
+N000032,C04595,2022-01-03,Talked about a museum board they sit on.
+N000033,C04610,2022-01-03,Asked for a two-tone finish inspired by a 1930s design.
+N000034,C00184,2022-01-04,Asked about over-the-air updates and connectivity features. Travelling a lot this quarter.
+N000035,C01859,2022-01-04,Asked if the family crest could be embroidered on the headrests.
+N000036,C02429,2022-01-04,"Avid golfer, asked about storage for clubs. Assistant handles all scheduling."
+N000037,C03049,2022-01-04,Owns several classic cars and restores them personally.
+N000038,C04076,2022-01-04,"Works in tech, asked detailed questions about the electric drivetrain."
+N000039,C04153,2022-01-04,"Commission is a gift for a 25th wedding anniversary. No decision yet, wants to think it over."
+N000040,C04189,2022-01-04,"Assistant handles all scheduling. Enjoys skiing, asked about all-weather capability."
+N000041,C04729,2022-01-04,Wants a colour palette taken from a favourite painting.
+N000042,C00251,2022-01-05,"Early adopter, keen to see digital features before anyone else."
+N000043,C00324,2022-01-05,Prefers meetings in the morning. Commission is a gift for a 25th wedding anniversary.
+N000044,C00420,2022-01-05,Owns several classic cars and restores them personally.
+N000045,C00557,2022-01-05,Very interested in the history of the marque and early coachbuilt cars.
+N000046,C01332,2022-01-05,Prefers meetings in the morning. Commission is a gift for a 25th wedding anniversary.
+N000047,C01606,2022-01-05,Celebrating the birth of a first grandchild this year. Reach the assistant on [PHONE].
+N000048,C01650,2022-01-05,Prefers meetings in the morning. Interested in charging infrastructure at their properties.
+N000049,C01676,2022-01-05,Celebrating the birth of a first grandchild this year.
+N000050,C02168,2022-01-05,Travelling a lot this quarter. Wants seamless phone and smart-home integration.
+N000051,C02485,2022-01-05,Assistant handles all scheduling. Loved the idea of a starlight headliner showing the night sky over their ranch.
+N000052,C02670,2022-01-05,Assistant handles all scheduling. Would like the children's initials hidden somewhere in the interior.
+N000053,C03865,2022-01-05,Asked about delivery lead times. Very interested in the history of the marque and early coachbuilt cars.
+N000054,C04167,2022-01-05,Mentioned their late father's love of grand touring. Follow-up call scheduled.
+N000055,C00076,2022-01-06,Follow-up call scheduled. Mentioned their late father's love of grand touring.
+N000056,C00816,2022-01-06,Celebrating the birth of a first grandchild this year.
+N000057,C01205,2022-01-06,Askde about delivery lead times. Asked for a two-tone finish inspired by a 1930s design.
+N000058,C01585,2022-01-06,Asked about over-the-air updates and connectivity features.
+N000059,C02133,2022-01-06,Asked whether hand-painted coachlines are still done in-house. Asked about delivery lead times.
+N000060,C02616,2022-01-06,Asked about sustainably sourced materials and natural leathers.
+N000061,C04270,2022-01-06,Follow-up call scheduled. Wants the car to be passed on to their daughter one day.
+N000062,C00790,2022-01-07,"Spouse [NAME] joined the call. No decision yet, wants to think it over. Keen sailor, asked whether interior woods could echo a yacht deck."
+N000063,C00938,2022-01-07,"Avid golfer, asked about storage for clubs. Very pleasant conversation overall."
+N000064,C02282,2022-01-07,Prefers traditional craftsmanship over screens and gadgets. Prefers meetings in the morning.
+N000065,C02514,2022-01-07,Very interested in the history of the marque and early coachbuilt cars.
+N000066,C02955,2022-01-07,Follow-up call scheduled. Follows motor racing closely and asked about performance figures. Reach the assistant on [PHONE].
+N000067,C03186,2022-01-07,Interested in charging infrastructure at their properties. Assistant handles all scheduling.
+N000068,C03737,2022-01-07,Interested in charging infrastructure at their properties.
+N000069,C03746,2022-01-07,"Wants the car to be passed on to their daughter one day. No decision yet, wants to think it over."
+N000070,C03953,2022-01-07,"Prefers a sportier, darker specification."
+N000071,C04765,2022-01-07,Asked for a two-tone finish inspired by a 1930s design.
+N000072,C04795,2022-01-07,Mentioned a passion for alpine gardens and wildflowers. Travelling a lot this quarter.
+N000073,C00122,2022-01-08,"Avid golfer, asked about storage for clubs. No decision yet, wants to think it over."
+N000074,C00152,2022-01-08,"Early adopter, keen to see digital features before anyone else."
+N000075,C00276,2022-01-08,Would like the children's initials hidden somewhere in the interior.
+N000076,C01538,2022-01-08,Commission is a gift for a 25th wedding anniversary.
+N000077,C02379,2022-01-08,"Enjoys skiing, asked about all-weather capability."
+N000078,C03514,2022-01-08,Loved the idea of a starlight headliner showing the night sky over their ranch.
+N000079,C04196,2022-01-08,"Travelling a lot this quarter. Avid golfer, asked about storage for clubs."
+N000080,C04543,2022-01-08,Would like the children's initials hidden somewhere in the interior. Follow-up call scheduled.
+N000081,C04815,2022-01-08,Wanted to see archive drawings during the next visit. Assistant handles all scheduling.
+N000082,C00131,2022-01-09,Asked whether hand-painted coachlines are still done in-house. Asked about delivery lead times.
+N000083,C00380,2022-01-09,Would like the children's initials hidden somewhere in the interior.
+N000084,C00420,2022-01-09,Mentioned a sailing regatta they sponsor every summer.
+N000085,C01808,2022-01-09,Prefers meetings in the morning. Wants the car to be passed on to their daughter one day.
+N000086,C02355,2022-01-09,Interested in marquetry and one-off artisan commissions.
+N000087,C02486,2022-01-09,Visited the design studio and asked many questions about the colour lab. Very pleasant conversation overall.
+N000088,C03726,2022-01-09,Assistant handles all scheduling. Asked for a two-tone finish inspired by a 1930s design.
+N000089,C04328,2022-01-09,Reach the assistant on [PHONE]. Loved the idea of a starlight headliner showing the night sky over their ranch.
+N000090,C04460,2022-01-09,Asked about sustainably sourced materials and natural leathers. Assistant handles all scheduling.
+N000091,C00498,2022-01-10,Asked about delivery lead times. Asked if the family crest could be embroidered on the headrests.
+N000092,C00627,2022-01-10,"Asked about delivery lead times. Avid golfer, asked about storage for clubs."
+N000093,C01729,2022-01-10,Interested in marquetry and one-off artisan commissions. Prefers meetings in the morning.
+N000094,C01931,2022-01-10,Mentioned a passion for alpine gardens and wildflowers.
+N000095,C01941,2022-01-10,Celebrating the birth of a first grandchild this year.
+N000096,C01973,2022-01-10,Wants the car to be passed on to their daughter one day. Travelling a lot this quarter.
+N000097,C03356,2022-01-10,"Works in tech, asked detailde questions about the electric drivetrain."
+N000098,C03662,2022-01-10,"Follow-up call scheduled. Prefers a sportier, darker specification."
+N000099,C01560,2022-01-11,"No decision yet, wants to think it over. Loved the idea of a starlight headliner showing the night sky over their ranch."
+N000100,C01661,2022-01-11,"Follow-up call scheduled. [NAME], keen to see digital features before anyone else."
+N000101,C03415,2022-01-11,Wants seamless phone and smart-home integration.
+N000102,C04099,2022-01-11,"No decision yet, wants to think it over. Mentioned a sailing regatta they sponsor every summer."
+N000103,C04303,2022-01-11,Prefers meetings in the morning. Asked if an artist they sponsor could design a dashboard gallery piece.
+N000104,C00819,2022-01-12,"Early adopter, keen to see digital features before anyone else."
+N000105,C01997,2022-01-12,Loved the idea of a starlight headliner showing the night sky over their ranch.
+N000106,C03191,2022-01-12,Asked about delivery lead times. Wants seamless phone and smart-home integration.
+N000107,C03875,2022-01-12,Assistant handles all scheduling. Very interested in the hsitory of the marque and early coachbuilt cars.
+N000108,C04067,2022-01-12,"Follow-up call scheduled. Prefers a sportier, darker specification. Reach the assistant on [PHONE]."
+N000109,C04080,2022-01-12,Prefers meetings in the morning. Wants the car to be passed on to their daughter one day.
+N000110,C04152,2022-01-12,Assistant handles all scheduling. Wants the car to be passed on to their daughter one day.
+N000111,C04264,2022-01-12,Reach the assistant on [PHONE]. Wants a colour palette taken from a favourite painting. Prefers meetings in the morning.
+N000112,C01106,2022-01-13,Spouse [NAME] joined the call. Owns several classic cars and restores them personally.
+N000113,C01666,2022-01-13,Very pleasant conversation overall. Very interested in the history of the marque and early coachbuilt cars.
+N000114,C03469,2022-01-13,"Follow-up call scheduled. Works in tech, asked detailed questions about the electric drivetrain."
+N000115,C04752,2022-01-13,Celebrating the birth of a first grandchild this year.
+N000116,C00528,2022-01-14,Mentioned their late father's love of grand touring.
+N000117,C00562,2022-01-14,Asked whether hand-painted coachlines are still done in-house.
+N000118,C00738,2022-01-14,Mentioned their late father's love of grand touring.
+N000119,C00857,2022-01-14,Polo player; wants a car for weekends at the club.
+N000120,C01048,2022-01-14,Asked about over-the-air updatse and connectivity features.
+N000121,C01566,2022-01-14,Asked if the family crest could be embroidered on the haedrests.
+N000122,C01734,2022-01-14,Visited the design studio and asked many questions about the colour lab. Very pleasant conversation overall.
+N000123,C01916,2022-01-14,Spouse [NAME] joined the cal.l Travelling a lot this quarter. Polo player; wants a car for weekends at the club.
+N000124,C02753,2022-01-14,Would like the children's initials hidden somewhere in the interior.
+N000125,C04402,2022-01-14,Would like the children's initials hidden somewhere in the interior. Assistant handles all scheduling.
+N000126,C04728,2022-01-14,Loved the idea of a starlight headliner showing the night sky over their ranch.
+N000127,C00097,2022-01-15,Mentioned a sailing regatta they spnosor every summer.
+N000128,C00222,2022-01-15,Commission is a gift for a 25th wedding anniversary. Prefers meetings in the morning.
+N000129,C00289,2022-01-15,Very pleasant conversation overall. Commission is a gift for a 25th wedding anniversary.
+N000130,C01592,2022-01-15,Interesetd in marquetry and one-off artisan commissions. Very pleasant conversation overall.
+N000131,C02401,2022-01-15,Loved the idea of a starlight headliner showing the night sky over their ranch.
+N000132,C02402,2022-01-15,Asked about over-the-air updates and connectivity features. Travelling a lot this quarter.
+N000133,C02792,2022-01-15,Visited the design studio and asked many questions about the colour lab.
+N000134,C02909,2022-01-15,Loved the idea of a starlight headliner showing the night sky over their ranch. Assistant handles all scheduling.
+N000135,C03165,2022-01-15,Interested in charging infrastructure at their properties. Reach the assistant on [PHONE].
+N000136,C04661,2022-01-15,Spoke at length about the coastline near their summer house.
+N000137,C00294,2022-01-16,Interested in marquetry and one-off artisan commissions.
+N000138,C01362,2022-01-16,Assistant handles all scheduling. Interested in charging infrastructure at their properties.
+N000139,C01652,2022-01-16,Travelling a lot this quarter. Reach the assistant on [PHONE]. Wants seamless phone and smart-home integration.
+N000140,C01734,2022-01-16,"Reach the assistant on [PHONE]. Prefers meetings in the morning. Keen sailor, asked whether interior woods could echo a yacht deck."
+N000141,C02034,2022-01-16,Would like the children's initials hidden somewhere in the interior. Prefers meetings in the morning.
+N000142,C02151,2022-01-16,Wants the car to be passed on to their daughter one day.
+N000143,C02213,2022-01-16,Reach the assistant on [PHONE]. Asked for a two-tone finish inspired by a 1930s design.
+N000144,C03802,2022-01-16,Commission is a gift for a 25th wedding anniversary. Asked about delivery lead times.
+N000145,C03897,2022-01-16,Mentioned a sailing regatta they sponsor every summer. Assistant handles all scheduling.
+N000146,C00149,2022-01-17,Mentioned their late father's love of grand touring. Follow-up call scheduled.
+N000147,C00845,2022-01-17,Prefers meetings in the morning. Interested in charging infrastructure at their properties.
+N000148,C02063,2022-01-17,Travelling a lot this quarter. Asked for a two-tone finish inspired by a 1930s design.
+N000149,C02201,2022-01-17,"Travelling a lot this quarter. Serious contemporary art collector, mentioned a recent auction purchase."
+N000150,C02787,2022-01-17,Follow-up call scheduled. Spoke at length about the coastline near their summer house.
+N000151,C03170,2022-01-17,Reach the assistant on [PHONE]. Asked if an artist they sponsor could design a dashboard gallery piece.
+N000152,C04705,2022-01-17,Prefers meetings in the morning. Wants a colour palette taken from a favourite painting.
+N000153,C04957,2022-01-17,Wants seamless phone and smart-home integration. Travelling a lot this quarte.r
+N000154,C00537,2022-01-18,Asked for a two-tone finish inspired by a 1930s design. Prefers meetings in the morning.
+N000155,C01046,2022-01-18,Spoke at length about the coastline near their summer house.
+N000156,C01380,2022-01-18,Asked about sustainably sourced materials and natural leathers.
+N000157,C02871,2022-01-18,Mentioned a sailing regatta they sponsor every summer.
+N000158,C00991,2022-01-19,Polo player; wants a car for weekedns at the club. Prefers meetings in the morning.
+N000159,C01240,2022-01-19,Follow-up call scheduled. Asked if an artist they sponsor could design a dashboard gallery piece.
+N000160,C01247,2022-01-19,"Follow-up call scheduled. Enjoys skiing, asked about all-weather capability."
+N000161,C01258,2022-01-19,"Asked about delivery lead times. Enjoys skiing, asked about all-weather capability."
+N000162,C02698,2022-01-19,Talked about a museum board they sit on.
+N000163,C03098,2022-01-19,"Early adopter, keen to see digital features before anyone else."
+N000164,C03714,2022-01-19,"Assistant handles all scheduling. Keen sailor, asked whether interior woods could echo a yacht deck."
+N000165,C04240,2022-01-19,Asked about driver-assistance and rear-seat entertainment options. Spouse [NAME] joined the call.
+N000166,C04745,2022-01-19,"Enjoys skiing, asked about all-weather capability. Travelling a lot this quarter."
+N000167,C04851,2022-01-19,Asked about sustainably sourced materials and natural leathers.
+N000168,C01030,2022-01-20,"No decision yet, wants to think it over. Avid golfer, asked about storage for clubs."
+N000169,C01739,2022-01-20,Assistant handles all scheduling. Asked for a two-tone finish inspired by a 1930s design.
+N000170,C02268,2022-01-20,Travelling a lot this quarter. Mentioned a sailing regatta they sponsor every summer.
+N000171,C03416,2022-01-20,Follows motor racing closely and asked about performance figures.
+N000172,C03488,2022-01-20,"Reach the assistant on [PHONE]. Would like the children's initials hidden somewhere in the interior. No decision yet, wants to think it over."
+N000173,C01162,2022-01-21,Assistant handles all scheudling. Asked if the family crest could be embroidered on the headrests.
+N000174,C01167,2022-01-21,"Very pleasant conversation overall. Serious contemporary art collector, mentioned a recent auction purchase."
+N000175,C01890,2022-01-21,Asked about sustainably sourced materials and natural leathers.
+N000176,C02892,2022-01-21,Interested in marquetry and one-off artisan commissions.
+N000177,C03711,2022-01-21,"Prefers meetings in the morning. Serious contemporary art collector, mentioned a recent auction purchase."
+N000178,C04371,2022-01-21,Follows motor racing closely and asked about performance figures.
+N000179,C00024,2022-01-22,Asked about delivery lead times. Wants seamless phone and smart-home integration. Reach the assistant on [PHONE].
+N000180,C00082,2022-01-22,"Follow-up call scheduled. Reach the assistant on [PHONE]. Prefers a sportier, darker specification."
+N000181,C00273,2022-01-22,Asked about sustainably sourced materials and natural leathers.
+N000182,C00360,2022-01-22,"Works in tech, asked detailed questions about the electric drivetrain. Very pleasant conversation overall."
+N000183,C00737,2022-01-22,Talked about a museum board they sit on.
+N000184,C00796,2022-01-22,Reach the assistant on [PHONE]. Prefers meetings in the morning. Interested in marquetry and one-off aritsan commissions.
+N000185,C01684,2022-01-22,Prefers meetings in the morning. Reach the assistant on [PHONE]. Mentioned a passion for alpine gardens and wildflowers.
+N000186,C01801,2022-01-22,Travelling a lot this quarter. Polo player; wants a car for weekends at the club.
+N000187,C01864,2022-01-22,"Works in tech, asked detailed questions about the electric drivetrain."
+N000188,C01925,2022-01-22,"No decision yet, wants to think it over. Asked if the family crest could be embroidered on the headrests. Reach the assistant on [PHONE]."
+N000189,C02434,2022-01-22,Would like the children's initials hidden somewhere in the interior. Follow-up call scheduled.
+N000190,C02770,2022-01-22,Reach the assistant on [PHONE]. Asked for a two-tone finish inspired by a 1930s design.
+N000191,C03150,2022-01-22,Asked about over-the-air updates and connectivity features. Asked about delivery lead times.
+N000192,C03858,2022-01-22,"No decision yet, wants to think it over. Wants the car to be passed on to their daughter one day."
+N000193,C04301,2022-01-22,"Asked if the family crest could be embroidered on the headrests. No decision yet, wants to think it over."
+N000194,C04575,2022-01-22,Very pleasant conversation overall. Mentioned a passion for alpine gardens and wildflowers.
+N000195,C00125,2022-01-23,Assistant handles all schedulin.g Asked whether hand-painted coachlines are still done in-house.
+N000196,C00880,2022-01-23,Travelling a lot this quarter. Interested in charging infrastructure at their properties.
+N000197,C01221,2022-01-23,Follows motor racing closely and asked about performance figures.
+N000198,C01372,2022-01-23,"Keen sailor, asked whether interior woods could echo a yacht deck."
+N000199,C02142,2022-01-23,"Very interested in the history of the marque and early coachbuilt cars. Reach the assistant on [PHONE]. No decision yet, wants to think it over."
+N000200,C02420,2022-01-23,Asked if the family crest could be embroidered on the headrests. Travelling a lot this quarter.
