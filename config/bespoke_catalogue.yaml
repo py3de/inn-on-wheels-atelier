@@ -1,0 +1,68 @@
+# Inn on Wheels bespoke design directions (fictional), three per taste theme.
+# Used by step 4 to suggest personalised ideas to client advisors.
+
+nature:
+  - id: NAT-1
+    title: Coastal calm interior
+    description: Open-pore wood veneers, sea-blue leather and a linen-texture headliner inspired by a quiet coastline.
+  - id: NAT-2
+    title: Botanical marquetry
+    description: Hand-inlaid leaves and flowers in the door panels, with a garden-green accent stitch.
+  - id: NAT-3
+    title: Night-sky headliner
+    description: A starlight headliner mapping the night sky over a place the client loves, such as a ranch or mountain home.
+
+family_legacy:
+  - id: FAM-1
+    title: Heirloom monograms
+    description: Family initials or crest embroidered on the headrests and engraved on the treadplates.
+  - id: FAM-2
+    title: Milestone dedication plaque
+    description: A hidden dedication marking a wedding anniversary, a birth or a gift between generations.
+  - id: FAM-3
+    title: Generations colour pairing
+    description: A two-colour scheme chosen together with children or grandchildren, made to be passed on.
+
+heritage:
+  - id: HER-1
+    title: Archive coachline
+    description: A hand-painted coachline and two-tone finish drawn from historic coachbuilt designs in the archive.
+  - id: HER-2
+    title: Classic craftsmanship cabin
+    description: Traditional analogue clocks, knurled metal controls and classic leather, with fewer screens.
+  - id: HER-3
+    title: Restoration-inspired details
+    description: Period-correct materials and badges inspired by the client's own classic car collection.
+
+art:
+  - id: ART-1
+    title: Gallery dashboard
+    description: A sealed gallery space in the dashboard displaying a one-off piece by an artist the client supports.
+  - id: ART-2
+    title: Painting-inspired palette
+    description: Exterior and interior colours taken from a favourite painting, developed with the colour lab.
+  - id: ART-3
+    title: Artisan marquetry commission
+    description: A unique marquetry or sculptural interior piece made with an independent artisan.
+
+sport:
+  - id: SPO-1
+    title: Club-ready luggage
+    description: Fitted storage for golf clubs, polo kit or skis, trimmed to match the interior.
+  - id: SPO-2
+    title: Performance-dark specification
+    description: Darker finishes, carbon details and a sportier steering wheel for a client who follows racing.
+  - id: SPO-3
+    title: Regatta and club colours
+    description: Accent colours and badges from the client's sailing, polo or golf club.
+
+technology:
+  - id: TEC-1
+    title: Connected cabin
+    description: Seamless phone, smart-home and over-the-air update integration with a minimalist control layout.
+  - id: TEC-2
+    title: Electric home charging suite
+    description: Matching home charging hardware and installation at the client's properties.
+  - id: TEC-3
+    title: Rear-seat tech lounge
+    description: Rear-seat displays, connectivity and driver-assistance features for a client who wants the newest technology.
