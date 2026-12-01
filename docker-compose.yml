@@ -1,0 +1,25 @@
+# Inn on Wheels - Advisor Copilot (fictional brand, simulated data)
+#
+#   docker compose up --build      first start: builds the image (~5-10 min), then runs it
+#   docker compose up              later starts
+#   docker compose down            stop (approved invitations are kept in the volume)
+#
+# Open http://localhost:8501
+# Claude mode (optional): put ANTHROPIC_API_KEY=... in a .env file next to this file (never commit it).
+
+services:
+  copilot:
+    build: .
+    image: inn-on-wheels-copilot
+    container_name: inn-on-wheels-copilot
+    ports:
+      - "8501:8501"
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ATELIER_LLM_MODEL: ${ATELIER_LLM_MODEL:-claude-haiku-5-5}
+    volumes:
+      - approvals:/app/approvals
+    restart: unless-stopped
+
+volumes:
+  approvals:

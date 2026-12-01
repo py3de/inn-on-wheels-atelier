@@ -1,7 +1,8 @@
 # Inn on Wheels - Advisor Copilot (fictional brand, simulated data)
-#   docker build -t inn-on-wheels-copilot .
-#   docker run --rm -p 8501:8501 inn-on-wheels-copilot        -> http://localhost:8501
-#   Claude mode: docker run --rm -p 8501:8501 -e ANTHROPIC_API_KEY=... inn-on-wheels-copilot
+#   Easiest:     docker compose up --build                     -> http://localhost:8501
+#   Or by hand:  docker build -t inn-on-wheels-copilot .
+#                docker run --rm -p 8501:8501 inn-on-wheels-copilot
+#   Claude mode: set ANTHROPIC_API_KEY in your shell or a .env file before starting
 FROM python:3.12-slim
 
 # libgomp1: LightGBM | g++: lets PyTensor (PyMC) compile fast C code
@@ -20,9 +21,10 @@ COPY app ./app
 # Build the simulated world and the step 3 invite list inside the image (no data is copied in).
 RUN python -m atelier.sim.cli && python -m atelier.step3 --seeds 1
 
-# Run as a non-root user.
-RUN useradd --create-home copilot && chown -R copilot /app
+# Run as a non-root user. /app/approvals holds the approval log (a volume in docker-compose.yml).
+RUN useradd --create-home copilot && mkdir -p /app/approvals && chown -R copilot /app
 USER copilot
+ENV ATELIER_APPROVED_LOG=/app/approvals/approved_invitations.jsonl
 
 EXPOSE 8501
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s \

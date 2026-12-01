@@ -36,7 +36,6 @@ app:
 	streamlit run app/advisor_app.py
 
 docker:
-	docker build -t inn-on-wheels-copilot .
-	docker run --rm -p 8501:8501 inn-on-wheels-copilot
+	docker compose up --build
 
 all: data test notebook step2 step3 step4 step5

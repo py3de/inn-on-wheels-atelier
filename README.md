@@ -158,8 +158,8 @@ route ──► gather facts (tools) ──► write ──► guardrails ──
 - **Ships as:** a Streamlit dashboard (`streamlit run app/advisor_app.py`), a Dockerfile, and a
   [model card](docs/model_card.md) covering intended use, known bias, guardrails and GDPR.
 
-Run: `python -m atelier.copilot.evaluate`, `streamlit run app/advisor_app.py`, or
-`docker build -t inn-on-wheels-copilot . && docker run -p 8501:8501 inn-on-wheels-copilot`.
+Run: `python -m atelier.copilot.evaluate`, `streamlit run app/advisor_app.py`, or with Docker:
+`docker compose up --build`, then open http://localhost:8501 (the first build takes ~5–10 minutes).
 
 ## Why simulate?
 
@@ -205,7 +205,7 @@ make step4      # client taste from notes + notebooks/04_client_taste.ipynb
 notebooks/05_advisor_copilot.ipynb
 make step5      # copilot evaluation + notebooks/05_advisor_copilot.ipynb
 make app        # Streamlit dashboard
-make docker     # build and run the Docker image
+make docker     # docker compose up --build
 ```
 
 **Windows (no `make`):**
@@ -274,6 +274,7 @@ src/atelier/copilot/
 config/golden_questions.yaml golden advisor requests and deliberately bad drafts
 app/advisor_app.py           Streamlit dashboard
 Dockerfile                   container for the dashboard
+docker-compose.yml           one-command start: docker compose up --build
 docs/model_card.md           intended use, performance, limits, guardrails, GDPR
 tests/                       simulation tests + step 2 tests (leakage, conformal guarantee, models)
 notebooks/01_sanity_checks.ipynb

@@ -23,7 +23,7 @@ from atelier.copilot.agent import Copilot  # noqa: E402
 from atelier.copilot.hub import ModelHub  # noqa: E402
 
 DB = os.environ.get("ATELIER_DB", "data/inn_on_wheels.duckdb")
-APPROVED = Path("data/approved_invitations.jsonl")
+APPROVED = Path(os.environ.get("ATELIER_APPROVED_LOG", "data/approved_invitations.jsonl"))
 
 st.set_page_config(page_title="Inn on Wheels · Advisor Copilot", page_icon="🚗", layout="wide")
 
