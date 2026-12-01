@@ -14,7 +14,7 @@ causal uplift models → an agentic copilot for client advisors.
 |---|---|
 | 1. Simulated client world with known ground truth | ✅ done |
 | 2. Spend prediction with honest uncertainty (Bayesian + conformal) | ✅ done |
-| 3. Causal uplift: does a private-office visit *cause* higher spend? | planned |
+| 3. Causal uplift: does a private-office visit *cause* higher spend, and for whom? | ✅ done |
 | 4. Client taste from advisor notes (NLP) | planned |
 | 5. Agentic advisor copilot with human-in-the-loop | planned |
 
@@ -57,7 +57,45 @@ from +29% to +11%, but the 90% credible interval (+9% to +14%) **misses the true
 confounding by things the CRM can't see. A precise-looking interval around a biased number is the trap
 step 3 addresses.
 
-Run: `python -m atelier.step2` (~3 min, or `--quick`), then `notebooks/02_spend_models.ipynb`.
+Run: `python -m atelier.step2` (~3 min, or `--quick`), then `notebooks/02_spend_models.ipynb
+notebooks/03_causal_uplift.ipynb`.
+
+## Step 3 results: causal effect, uplift and targeting
+
+**Question:** does a private-office visit *cause* higher bespoke spend, and which clients should advisors invite?
+Every method is graded against the hidden truth (+7.9%).
+
+![Effect estimates](docs/step3_effect_estimates.png)
+
+| Method | Effect of a visit | 95% CI covers truth? |
+|---|---|---|
+| Naive comparison | +27.8% | no |
+| Linear regression | +11.4% | no |
+| Doubly robust (AIPW), cross-fitted | +10.6% | no (just misses) |
+| Double ML (partially linear) | +10.6% | no (just misses) |
+| AIPW + hidden wealth & engagement (oracle) | +7.2% | **yes** |
+| **Truth** | **+7.9%** | |
+
+- **Causal ML cuts the bias** of the naive comparison by ~85%, and after weighting, visitors and non-visitors
+  match on every observed variable (|SMD| < 0.02).
+- **But balancing what you see doesn't balance what you don't.** The same AIPW method recovers the truth once
+  the two hidden variables are added, so the remaining bias is **missing data, not a weak method**.
+
+![Targeting](docs/step3_targeting.png)
+
+- **Uplift models:** the true effect varies by only ±5% between clients, against ±40% noise in spend.
+  Flexible learners (T-, X-learner) mostly fit noise; a **ridge DR-learner ranks clients best** (Spearman 0.47).
+  It finds the planted drivers: first-time bespoke buyers benefit more, collectors less.
+- **Decision:** inviting the top 20% by **expected extra euros** earns **€5.52M** vs €5.01M for "invite the
+  big spenders" (**+10%**) and €2.52M at random (**2.2×**). It reaches 74% of the perfect-knowledge oracle.
+  An advisor-ready list is in `reports/step3/invite_list_top20.csv`.
+- **Honest limit:** observational data alone is too noisy to *validate* an uplift ranking at this size. In a
+  real company, the next step would be a small randomised invitation test.
+
+All estimators (IPW, AIPW, double ML, S/T/X/DR-learners) are implemented from scratch in `src/atelier/causal/`
+and unit-tested on synthetic data with known effects.
+
+Run: `python -m atelier.step3` (~2–4 min), then `notebooks/03_causal_uplift.ipynb`.
 
 ## Why simulate?
 
@@ -90,9 +128,11 @@ something real to find.
 ```bash
 pip install -e ".[dev,notebook]"
 make data       # builds data/inn_on_wheels.duckdb in ~2 s
-make test       # 22 tests, incl. "randomised visits recover the true effect"
+make test       # 35 tests, incl. "randomised visits recover the true effect"
 make notebook   # runs notebooks/01_sanity_checks.ipynb
 make step2      # spend models + notebooks/02_spend_models.ipynb
+notebooks/03_causal_uplift.ipynb
+make step3      # causal analysis + notebooks/03_causal_uplift.ipynb
 ```
 
 **Windows (no `make`):**
@@ -100,7 +140,10 @@ make step2      # spend models + notebooks/02_spend_models.ipynb
 python -m atelier.sim.cli          # build the data
 python -m pytest -q                # tests (add -m "not slow" to skip the Bayesian fit)
 python -m atelier.step2            # step 2 models
-cd notebooks; python -m jupyter nbconvert --to notebook --execute --inplace 02_spend_models.ipynb
+python -m atelier.step3            # step 3 causal analysis
+cd notebooks
+python -m jupyter nbconvert --to notebook --execute --inplace 02_spend_models.ipynb
+python -m jupyter nbconvert --to notebook --execute --inplace 03_causal_uplift.ipynb
 ```
 
 Options:
@@ -129,9 +172,16 @@ src/atelier/models/
   bayes.py                   hierarchical Bayesian model (PyMC + nutpie sampler)
   conformal.py               split and Mondrian conformal prediction
 src/atelier/step2.py         runs step 2, writes reports/step2/
+src/atelier/causal/
+  nuisance.py                cross-fitted propensity and outcome models
+  ate.py                     naive, regression, IPW, AIPW, double ML
+  cate.py                    S-, T-, X- and DR-learners (uplift)
+  policy.py                  targeting curves and euro value of invitations
+src/atelier/step3.py         runs step 3, writes reports/step3/
 tests/                       simulation tests + step 2 tests (leakage, conformal guarantee, models)
 notebooks/01_sanity_checks.ipynb
 notebooks/02_spend_models.ipynb
+notebooks/03_causal_uplift.ipynb
 docs/data_dictionary.md
 ```
 

@@ -1,4 +1,4 @@
-.PHONY: install data data-mlflow test notebook step2 all
+.PHONY: install data data-mlflow test notebook step2 step3 all
 
 install:
 	pip install -e ".[dev,notebook]"
@@ -19,4 +19,8 @@ step2:
 	PYTHONPATH=src python -m atelier.step2
 	cd notebooks && jupyter nbconvert --to notebook --execute --inplace 02_spend_models.ipynb
 
-all: data test notebook step2
+step3:
+	PYTHONPATH=src python -m atelier.step3
+	cd notebooks && jupyter nbconvert --to notebook --execute --inplace 03_causal_uplift.ipynb
+
+all: data test notebook step2 step3

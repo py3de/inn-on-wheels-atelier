@@ -1,26 +1,26 @@
 {
   "ridge": {
-    "fit_seconds": 0.13216900825500488,
-    "rmsle": 0.3907237474042204,
-    "mae_eur": 38346.73093839314,
-    "median_ape": 0.263791117612579,
+    "fit_seconds": 0.08916711807250977,
+    "rmsle": 0.39072374740448657,
+    "mae_eur": 38346.730938826986,
+    "median_ape": 0.26379111762332086,
     "conformal": {
       "coverage_90": 0.9247842170160296,
-      "median_width_eur": 108504.32046421894
+      "median_width_eur": 108504.32046431683
     },
     "conformal_by_tier": {
       "coverage_90": 0.9118372379778051,
-      "median_width_eur": 112673.46878982897
+      "median_width_eur": 112673.46879112514
     }
   },
   "lightgbm": {
-    "fit_seconds": 0.804027795791626,
+    "fit_seconds": 0.46208834648132324,
     "rmsle": 0.37452160718652777,
-    "mae_eur": 35024.75065898624,
+    "mae_eur": 35024.75065898623,
     "median_ape": 0.2488940681624544,
     "conformal": {
       "coverage_90": 0.908138101109741,
-      "median_width_eur": 106447.62837011775
+      "median_width_eur": 106447.62837011777
     },
     "conformal_by_tier": {
       "coverage_90": 0.9087546239210851,
@@ -28,32 +28,32 @@
     }
   },
   "hierarchical_bayes": {
-    "fit_seconds": 52.210806369781494,
-    "rmsle": 0.39079792834276905,
-    "mae_eur": 38396.866565599325,
-    "median_ape": 0.264994822533418,
+    "fit_seconds": 16.870382070541382,
+    "rmsle": 0.3907852690333905,
+    "mae_eur": 38389.319939185465,
+    "median_ape": 0.2646521123400192,
     "conformal": {
       "coverage_90": 0.9229346485819976,
-      "median_width_eur": 108239.21851471183
+      "median_width_eur": 108221.52907254332
     },
     "conformal_by_tier": {
       "coverage_90": 0.9099876695437731,
-      "median_width_eur": 112397.01027289586
+      "median_width_eur": 112290.96754104781
     },
     "bayes_posterior_interval": {
-      "coverage_90": 0.9278668310727497,
-      "median_width_eur": 110920.46744473989
+      "coverage_90": 0.9266337854500617,
+      "median_width_eur": 110972.94526740893
     }
   },
   "private_office_coefficient": {
-    "effect_mean": 0.11157987860265584,
-    "effect_90_low": 0.08723861099790864,
-    "effect_90_high": 0.13590839859250048,
+    "effect_mean": 0.1116844920248059,
+    "effect_90_low": 0.08748043952895168,
+    "effect_90_high": 0.13607329850266892,
     "note": "Adjusted for observed features only. Compare with the true effect in step 3."
   },
   "bayes_diagnostics": {
-    "max_r_hat": 1.0048010055744976,
-    "min_ess_bulk": 1207.7442576388971,
+    "max_r_hat": 1.0056698236336303,
+    "min_ess_bulk": 1002.0874159127952,
     "divergences": 0
   },
   "split_sizes": {
