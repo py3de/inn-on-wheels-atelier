@@ -19,12 +19,14 @@ dependencies = [
     "pymc>=5.16",
     "arviz>=0.18",
     "nutpie>=0.13",
+    "spacy>=3.7",
 ]
 
 [project.optional-dependencies]
 postgres = ["sqlalchemy>=2", "psycopg[binary]>=3"]
 llm = ["anthropic>=0.40"]
 mlflow = ["mlflow>=2.10"]
+st = ["sentence-transformers>=3.0"]
 notebook = ["matplotlib>=3.8", "jupyter", "nbformat", "nbconvert"]
 dev = ["pytest>=8"]
 
