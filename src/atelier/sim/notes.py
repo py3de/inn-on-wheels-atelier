@@ -94,18 +94,25 @@ def _typo(text: str, rng: np.random.Generator) -> str:
     return " ".join(words)
 
 
-def _offline_note(theme: str, rng: np.random.Generator, fake: Faker, cfg: SimConfig) -> str:
-    parts = [str(rng.choice(PHRASES[theme]))]
+def _offline_note(theme: str, rng: np.random.Generator, fake: Faker, cfg: SimConfig) -> tuple[str, dict]:
+    """Return (note text, hidden facts about it: which phrase, which personal detail)."""
+    phrase = str(rng.choice(PHRASES[theme]))
+    facts = {"phrase_id": PHRASES[theme].index(phrase), "pii_type": None, "pii_value": None}
+    parts = [phrase]
     if rng.random() < 0.6:
         parts.append(str(rng.choice(NEUTRAL)))
     if rng.random() < cfg.notes.pii_rate:  # fake personal details, to be caught by PII redaction later
         if rng.random() < 0.5:
-            parts.append(f"Spouse {fake.first_name()} {fake.last_name()} joined the call.")
+            name = f"{fake.first_name()} {fake.last_name()}"
+            parts.append(f"Spouse {name} joined the call.")
+            facts.update(pii_type="name", pii_value=name)
         else:
-            parts.append(f"Reach the assistant on {fake.phone_number()}.")
+            phone = fake.phone_number()
+            parts.append(f"Reach the assistant on {phone}.")
+            facts.update(pii_type="phone", pii_value=phone)
     rng.shuffle(parts)
     text = " ".join(parts)
-    return _typo(text, rng) if rng.random() < cfg.notes.typo_rate else text
+    return (_typo(text, rng) if rng.random() < cfg.notes.typo_rate else text), facts
 
 
 class _LLMNoteWriter:
@@ -161,13 +168,15 @@ def generate_notes(cfg: SimConfig, clients: pd.DataFrame, latent: pd.DataFrame,
         for k in range(n_notes):
             theme = cfg.themes[int(rng.choice(len(cfg.themes), p=taste[i]))]
             if writer is None:
-                text = _offline_note(theme, rng, fake, cfg)
+                text, facts = _offline_note(theme, rng, fake, cfg)
             else:
+                facts = {"phrase_id": None, "pii_type": None, "pii_value": None}
                 text = writer.write({"theme": theme, "region": client.region, "age": latent["true_age"].iat[i],
                                      "collector": client.is_collector, "n": f"{client.client_id}-{k}"})
             rows.append({"client_id": client.client_id,
                          "date": start + pd.Timedelta(days=int(rng.integers(0, span_days + 1))),
-                         "text": text, "_theme": theme})
+                         "text": text, "_theme": theme, "_phrase_id": facts["phrase_id"],
+                         "_pii_type": facts["pii_type"], "_pii_value": facts["pii_value"]})
     notes = pd.DataFrame(rows).sort_values(["date", "client_id"]).reset_index(drop=True)
     notes.insert(0, "note_id", [f"N{i:06d}" for i in range(1, len(notes) + 1)])
     return notes

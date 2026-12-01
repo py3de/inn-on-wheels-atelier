@@ -48,10 +48,11 @@ def build_world(cfg: SimConfig) -> World:
         "vehicles": sim["vehicles"],
         "commissions": sim["commissions"],
         "interactions": sim["interactions"],
-        "advisor_notes": notes.drop(columns="_theme"),
+        "advisor_notes": notes.drop(columns=[c for c in notes.columns if c.startswith("_")]),
         "ground_truth_clients": gt_clients,
         "ground_truth_commissions": sim["ground_truth_commissions"],
-        "ground_truth_notes": notes[["note_id", "_theme"]].rename(columns={"_theme": "theme"}),
+        "ground_truth_notes": notes[["note_id", "_theme", "_phrase_id", "_pii_type", "_pii_value"]].rename(
+            columns=lambda c: c.lstrip("_")),
     }
     return World(tables)
 

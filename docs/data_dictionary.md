@@ -55,7 +55,7 @@ Tables in `main` are what a model or agent may use. Tables in `hidden` are the g
 |---|---|---|
 | ground_truth_clients | wealth_index, engagement, true_age, taste_* (6 themes, sum to 1), dominant_theme | The latent traits behind the observed data |
 | ground_truth_commissions | visit_propensity, true_uplift, y0_no_visit, y1_visit | Both potential outcomes for every commission, and the true visit effect |
-| ground_truth_notes | theme | Which taste theme each note was written about |
+| ground_truth_notes | theme, phrase_id, pii_type, pii_value | Which taste theme and template phrase each note was written from, and the fake personal detail it contains (if any) |
 
 ## How the data is generated (short version)
 - **Wealth** is log-normal: the top 10% of clients carry about 40% of bespoke value.
