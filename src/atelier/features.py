@@ -15,7 +15,7 @@ WITH c AS (
     SELECT k.commission_id, k.client_id, k.date, k.model, k.base_price, k.bespoke_value,
            k.is_first_bespoke, k.via_private_office,
            cl.region, cl.age, cl.wealth_tier, cl.tenure_years, cl.is_collector, cl.preferred_channel
-    FROM main.commissions k JOIN main.clients cl USING (client_id)
+    FROM {orders} k JOIN main.clients cl USING (client_id)
 ),
 inter AS (
     SELECT c.commission_id,
@@ -60,10 +60,31 @@ TARGET = "bespoke_value"
 def build_features(db_path: str) -> pd.DataFrame:
     con = duckdb.connect(db_path, read_only=True)
     try:
-        df = con.execute(FEATURE_SQL).df()
+        df = con.execute(FEATURE_SQL.format(orders="main.commissions")).df()
     finally:
         con.close()
+    return _finish(df)
 
+
+def build_features_for_orders(con, orders: pd.DataFrame) -> pd.DataFrame:
+    """Same features for orders that are not in the database yet (e.g. a planned next order).
+
+    `orders` needs: commission_id, client_id, date, model, base_price, is_first_bespoke, via_private_office.
+    bespoke_value may be missing (it is what we want to predict). Uses exactly the same SQL as training.
+    """
+    o = orders.copy()
+    if "bespoke_value" not in o:
+        o["bespoke_value"] = np.nan
+    o["date"] = pd.to_datetime(o["date"])
+    con.register("_planned_orders", o)
+    try:
+        df = con.execute(FEATURE_SQL.format(orders="_planned_orders")).df()
+    finally:
+        con.unregister("_planned_orders")
+    return _finish(df)
+
+
+def _finish(df: pd.DataFrame) -> pd.DataFrame:
     df["date"] = pd.to_datetime(df["date"])
     df["age_missing"] = df["age"].isna()
     df["preferred_channel"] = df["preferred_channel"].fillna("unknown")
