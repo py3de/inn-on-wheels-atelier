@@ -16,7 +16,7 @@ causal uplift models → an agentic copilot for client advisors.
 | 2. Spend prediction with honest uncertainty (Bayesian + conformal) | ✅ done |
 | 3. Causal uplift: does a private-office visit *cause* higher spend, and for whom? | ✅ done |
 | 4. Client taste from advisor notes (NLP) | ✅ done |
-| 5. Agentic advisor copilot with human-in-the-loop | planned |
+| 5. Advisor Copilot: agentic AI with human-in-the-loop | ✅ done |
 
 ## Step 1 headline result
 
@@ -59,7 +59,8 @@ step 3 addresses.
 
 Run: `python -m atelier.step2` (~3 min, or `--quick`), then `notebooks/02_spend_models.ipynb
 notebooks/03_causal_uplift.ipynb
-notebooks/04_client_taste.ipynb`.
+notebooks/04_client_taste.ipynb
+notebooks/05_advisor_copilot.ipynb`.
 
 ## Step 3 results: causal effect, uplift and targeting
 
@@ -97,7 +98,8 @@ All estimators (IPW, AIPW, double ML, S/T/X/DR-learners) are implemented from sc
 and unit-tested on synthetic data with known effects.
 
 Run: `python -m atelier.step3` (~2–4 min), then `notebooks/03_causal_uplift.ipynb
-notebooks/04_client_taste.ipynb`.
+notebooks/04_client_taste.ipynb
+notebooks/05_advisor_copilot.ipynb`.
 
 ## Step 4 results: Client Taste Intelligence
 
@@ -122,7 +124,40 @@ notebooks/04_client_taste.ipynb`.
    evidence. 57% match one of the client's two strongest true themes (chance 33%). See `reports/step4/advisor_briefs.csv`.
 
 Run: `python -m spacy download en_core_web_md` (once), `python -m atelier.step4`, then
-`notebooks/04_client_taste.ipynb`.
+`notebooks/04_client_taste.ipynb
+notebooks/05_advisor_copilot.ipynb`.
+
+## Step 5 results: Advisor Copilot
+
+An AI assistant for client advisors. Ask *"Should I invite C00313 to the private office, and what should I
+propose?"* and it uses the models from steps 2–4 as **tools**, drafts a discreet invitation, checks it with
+**guardrails**, and **pauses for the advisor's approval**.
+
+```
+route ──► gather facts (tools) ──► write ──► guardrails ──► human review (pause) ──► approved / rejected
+  └──► refuse (contact details, discounts, unknown client)
+```
+
+- **Tools:** CRM lookup · spend forecast with 90% range (step 2) · expected extra euros from a visit and the
+  top-20% invite rule (step 3) · taste profile and design ideas from redacted notes (step 4).
+- **Agent:** a LangGraph state machine. In **offline mode** (default, no API key) it follows a fixed plan; in
+  **Claude mode** the LLM chooses the tools, but it can't switch to another client, and any tool it skips is
+  called by the system.
+- **Guardrails:** every number in the advisor summary must round-match a tool result; client messages contain no
+  figures, personal data, discounts, urgency or exclamation marks; contact-detail and discount requests are refused.
+  An LLM draft that breaks a rule is replaced by the safe template.
+- **Human-in-the-loop:** nothing is sent. Advisors approve, edit (re-checked) or reject; approvals are logged.
+- **Evaluation** (`python -m atelier.copilot.evaluate`): **15/15** golden requests handled correctly, including
+  6 refusals and 3 requests that look risky but must *not* be refused, and **9/9** deliberately bad drafts blocked
+  for the right reason. The golden set caught a first refusal rule that would have wrongly refused *"What number of
+  cars does C00313 own?"* and missed *"Where does C00313 live?"*.
+- **LLM note reader** (`python -m atelier.copilot.llm_notes`, needs an API key): measures whether Claude reads note
+  themes better than step 4's zero-shot (48%). Step 4 priced the gap at up to +€0.24M.
+- **Ships as:** a Streamlit dashboard (`streamlit run app/advisor_app.py`), a Dockerfile, and a
+  [model card](docs/model_card.md) covering intended use, known bias, guardrails and GDPR.
+
+Run: `python -m atelier.copilot.evaluate`, `streamlit run app/advisor_app.py`, or
+`docker build -t inn-on-wheels-copilot . && docker run -p 8501:8501 inn-on-wheels-copilot`.
 
 ## Why simulate?
 
@@ -155,14 +190,20 @@ something real to find.
 ```bash
 pip install -e ".[dev,notebook]"
 make data       # builds data/inn_on_wheels.duckdb in ~2 s
-make test       # 50 tests, incl. "randomised visits recover the true effect"
+make test       # 80 tests, incl. "randomised visits recover the true effect"
 make notebook   # runs notebooks/01_sanity_checks.ipynb
 make step2      # spend models + notebooks/02_spend_models.ipynb
 notebooks/03_causal_uplift.ipynb
 notebooks/04_client_taste.ipynb
+notebooks/05_advisor_copilot.ipynb
 make step3      # causal analysis + notebooks/03_causal_uplift.ipynb
 notebooks/04_client_taste.ipynb
+notebooks/05_advisor_copilot.ipynb
 make step4      # client taste from notes + notebooks/04_client_taste.ipynb
+notebooks/05_advisor_copilot.ipynb
+make step5      # copilot evaluation + notebooks/05_advisor_copilot.ipynb
+make app        # Streamlit dashboard
+make docker     # build and run the Docker image
 ```
 
 **Windows (no `make`):**
@@ -173,10 +214,13 @@ python -m atelier.step2            # step 2 models
 python -m atelier.step3            # step 3 causal analysis
 python -m spacy download en_core_web_md   # once, for step 4
 python -m atelier.step4            # step 4 client taste from notes
+python -m atelier.copilot.evaluate # step 5 copilot evaluation
+streamlit run app/advisor_app.py   # step 5 dashboard (or: python -m streamlit run app/advisor_app.py)
 cd notebooks
 python -m jupyter nbconvert --to notebook --execute --inplace 02_spend_models.ipynb
 python -m jupyter nbconvert --to notebook --execute --inplace 03_causal_uplift.ipynb
 python -m jupyter nbconvert --to notebook --execute --inplace 04_client_taste.ipynb
+python -m jupyter nbconvert --to notebook --execute --inplace 05_advisor_copilot.ipynb
 ```
 
 Options:
@@ -218,11 +262,23 @@ src/atelier/nlp/
   recommend.py               bespoke design ideas with evidence
 config/bespoke_catalogue.yaml  fictional design directions, three per theme
 src/atelier/step4.py         runs step 4, writes reports/step4/
+src/atelier/copilot/
+  hub.py                     trains the step 2-4 models once; answers per client
+  agent.py                   LangGraph agent: route, tools, write, guardrails, human review
+  guardrails.py              grounding, privacy, tone and scope checks
+  writer.py                  advisor summary and client invitation (template or Claude)
+  llm_notes.py               LLM note reader, measured against step 4
+  evaluate.py                golden test set + bad-draft tests
+config/golden_questions.yaml golden advisor requests and deliberately bad drafts
+app/advisor_app.py           Streamlit dashboard
+Dockerfile                   container for the dashboard
+docs/model_card.md           intended use, performance, limits, guardrails, GDPR
 tests/                       simulation tests + step 2 tests (leakage, conformal guarantee, models)
 notebooks/01_sanity_checks.ipynb
 notebooks/02_spend_models.ipynb
 notebooks/03_causal_uplift.ipynb
 notebooks/04_client_taste.ipynb
+notebooks/05_advisor_copilot.ipynb
 docs/data_dictionary.md
 ```
 
