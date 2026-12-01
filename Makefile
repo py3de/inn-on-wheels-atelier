@@ -1,7 +1,8 @@
-.PHONY: install data data-mlflow test notebook step2 step3 all
+.PHONY: install data data-mlflow test notebook step2 step3 step4 all
 
 install:
 	pip install -e ".[dev,notebook]"
+	python -m spacy download en_core_web_md
 
 data:
 	PYTHONPATH=src python -m atelier.sim.cli --config config/default.yaml
@@ -23,4 +24,8 @@ step3:
 	PYTHONPATH=src python -m atelier.step3
 	cd notebooks && jupyter nbconvert --to notebook --execute --inplace 03_causal_uplift.ipynb
 
-all: data test notebook step2 step3
+step4:
+	PYTHONPATH=src python -m atelier.step4
+	cd notebooks && jupyter nbconvert --to notebook --execute --inplace 04_client_taste.ipynb
+
+all: data test notebook step2 step3 step4
