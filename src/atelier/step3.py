@@ -199,7 +199,7 @@ def main(argv=None):
     for k, v in summary["gain_eur_top20"].items():
         print(f"  invite top 20% by {k:<45} -> EUR {v / 1e6:5.2f}M extra")
 
-    (out / "metrics.json").write_text(json.dumps({"ate": a, "uplift": summary}, indent=2))
+    (out / "metrics.json").write_text(json.dumps({"ate": a, "uplift": summary}, indent=2), encoding="utf-8")
     overlap.to_csv(out / "propensity_overlap.csv", index=False)
     balance.to_csv(out / "balance.csv", index=False)
     per_seed.to_csv(out / "uplift_models_per_seed.csv", index=False)

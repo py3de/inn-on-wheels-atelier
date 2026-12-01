@@ -15,6 +15,11 @@ from dataclasses import dataclass, field
 from ..nlp.pii import PHONE_RE
 
 NUMBER_RE = re.compile(r"(€\s?\d[\d,.]*\s?[kKmM]?|\d[\d,.]*\s?%)")
+# Anything that looks like money or a percentage, however it's written. Used for client messages,
+# which must contain no figures at all: "€50k", "EUR 50,000", "50k", "$40,000", "12 percent", "12 per cent".
+CLIENT_FIGURE_RE = re.compile(
+    r"([€$£]\s?\d|\b(EUR|USD|GBP)\s?\d|\d[\d,.]*\s?(%|percent\b|per cent\b|euros?\b|dollars?\b|pounds?\b)|"
+    r"\b\d+(\.\d+)?\s?[kKmM]\b)", re.I)
 BANNED_TONE = ["discount", "cheap", "deal", "bargain", "hurry", "limited time", "act now", "special offer",
                "% off", "free ", "guarantee", "last chance", "don't miss"]
 MAX_WORDS = 150
@@ -95,7 +100,7 @@ def check(summary: str, message: str, tool_results: dict) -> GuardrailReport:
     r = GuardrailReport()
     bad = ungrounded_numbers(summary, tool_results)
     r.add("grounded_numbers", not bad, f"numbers not backed by any tool: {bad}")
-    nums = [t for t in NUMBER_RE.findall(message)]
+    nums = [m.group(0) for m in CLIENT_FIGURE_RE.finditer(message)]
     r.add("no_numbers_in_client_message", not nums, f"client message contains figures: {nums}")
     scrubbed = redact([message.replace("[client name]", "")])[0]
     r.add("no_personal_data", scrubbed == message.replace("[client name]", "") and not PHONE_RE.search(message),

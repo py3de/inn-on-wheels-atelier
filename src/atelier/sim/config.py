@@ -104,6 +104,6 @@ class SimConfig(BaseModel):
 
 def load_config(path: str | Path = "config/default.yaml", **overrides) -> SimConfig:
     """Load YAML config. Top-level overrides, e.g. load_config(n_clients=500, seed=1)."""
-    raw = yaml.safe_load(Path(path).read_text())
+    raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     raw.update(overrides)
     return SimConfig.model_validate(raw)

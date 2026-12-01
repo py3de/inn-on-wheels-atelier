@@ -131,7 +131,7 @@ def main(argv=None):
     lc = run_learning_curve(train, test, fractions, seeds=2 if args.quick else 3,
                             bayes_kw=dict(draws=500, tune=500, chains=2))
 
-    (out / "metrics.json").write_text(json.dumps(results, indent=2))
+    (out / "metrics.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     lc.to_csv(out / "learning_curve.csv", index=False)
     cov_tier.to_csv(out / "coverage_by_tier.csv", index=False)
     preds.to_csv(out / "test_predictions.csv", index=False)

@@ -65,7 +65,7 @@ def main(argv=None):
     ap.add_argument("--out", default="reports/step5")
     args = ap.parse_args(argv)
 
-    spec = yaml.safe_load(Path(args.golden).read_text())
+    spec = yaml.safe_load(Path(args.golden).read_text(encoding="utf-8"))
     copilot = Copilot(ModelHub(args.db), mode=args.mode, approved_log=Path(args.out) / "eval_approved.jsonl")
     golden = run_golden(copilot, spec["cases"])
     bad = run_bad_drafts(copilot, spec["bad_drafts"])
@@ -83,7 +83,7 @@ def main(argv=None):
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "evaluation.json").write_text(json.dumps({"summary": summary, "golden": golden, "bad_drafts": bad},
-                                                    indent=2, default=str))
+                                                    indent=2, default=str), encoding="utf-8")
     for r in golden:
         print(f"  {'PASS' if r['passed'] else 'FAIL'}  {r['id']:<28} {r['status']}")
     for r in bad:

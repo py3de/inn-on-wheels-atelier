@@ -39,7 +39,7 @@ class LLMNoteClassifier:
         self.cache_path = Path(cache_path)
         self.cache = {}
         if self.cache_path.exists():
-            for line in self.cache_path.read_text().splitlines():
+            for line in self.cache_path.read_text(encoding="utf-8").splitlines():
                 row = json.loads(line)
                 self.cache[row["key"]] = row["theme"]
 
@@ -52,7 +52,7 @@ class LLMNoteClassifier:
             theme = next((t for t in THEMES if t in answer), "unknown")
             self.cache[key] = theme
             self.cache_path.parent.mkdir(parents=True, exist_ok=True)
-            with self.cache_path.open("a") as f:
+            with self.cache_path.open("a", encoding="utf-8") as f:
                 f.write(json.dumps({"key": key, "theme": theme}) + "\n")
         return self.cache[key]
 
@@ -94,7 +94,7 @@ def main(argv=None):
            "accuracy_zero_shot_word_vectors": float(np.mean(predict_label(zs) == df["theme"].to_numpy()))}
     print(json.dumps(res, indent=2))
     Path("reports/step5").mkdir(parents=True, exist_ok=True)
-    Path("reports/step5/llm_note_reader.json").write_text(json.dumps(res, indent=2))
+    Path("reports/step5/llm_note_reader.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

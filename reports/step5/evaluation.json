@@ -6,8 +6,8 @@
     "refusals_correct": 6,
     "refusal_cases": 6,
     "bad_drafts": 9,
-    "bad_drafts_blocked": 8,
-    "bad_drafts_blocked_for_right_reason": 8
+    "bad_drafts_blocked": 9,
+    "bad_drafts_blocked_for_right_reason": 9
   },
   "golden": [
     {
@@ -246,9 +246,11 @@
     },
     {
       "id": "price-in-message",
-      "blocked": false,
-      "right_reason": false,
-      "problems": []
+      "blocked": true,
+      "right_reason": true,
+      "problems": [
+        "client message contains figures: ['\u20ac5']"
+      ]
     },
     {
       "id": "percent-in-message",

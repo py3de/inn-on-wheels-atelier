@@ -150,7 +150,9 @@ route ──► gather facts (tools) ──► write ──► guardrails ──
 - **Evaluation** (`python -m atelier.copilot.evaluate`): **15/15** golden requests handled correctly, including
   6 refusals and 3 requests that look risky but must *not* be refused, and **9/9** deliberately bad drafts blocked
   for the right reason. The golden set caught a first refusal rule that would have wrongly refused *"What number of
-  cars does C00313 own?"* and missed *"Where does C00313 live?"*.
+  cars does C00313 own?"* and missed *"Where does C00313 live?"*. Running it on Windows also caught a real bug:
+  files were read with Windows' default cp1252 encoding, which garbled "€", so a price slipped past the check. All
+  files are now read as UTF-8, and the check catches money however it's written ("EUR 50,000", "$40k", "12 percent").
 - **LLM note reader** (`python -m atelier.copilot.llm_notes`, needs an API key): measures whether Claude reads note
   themes better than step 4's zero-shot (48%). Step 4 priced the gap at up to +€0.24M.
 - **Ships as:** a Streamlit dashboard (`streamlit run app/advisor_app.py`), a Dockerfile, and a
@@ -190,7 +192,7 @@ something real to find.
 ```bash
 pip install -e ".[dev,notebook]"
 make data       # builds data/inn_on_wheels.duckdb in ~2 s
-make test       # 80 tests, incl. "randomised visits recover the true effect"
+make test       # 89 tests, incl. "randomised visits recover the true effect"
 make notebook   # runs notebooks/01_sanity_checks.ipynb
 make step2      # spend models + notebooks/02_spend_models.ipynb
 notebooks/03_causal_uplift.ipynb

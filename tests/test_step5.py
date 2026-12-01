@@ -116,6 +116,28 @@ def test_bad_client_messages_are_blocked(extra, problem):
     assert not r.passed and any(problem in p for p in r.problems)
 
 
+@pytest.mark.parametrize("figure", ["€50k", "EUR 50,000", "50,000 euros", "$40,000", "12 percent", "12 per cent",
+                                    "an extra 50k", "1.2M"])
+def test_money_and_percentages_are_caught_however_written(figure):
+    f = facts()
+    msg = client_invitation(f).replace("With warm regards", f"Options from {figure}.\n\nWith warm regards")
+    r = guardrails.check(advisor_summary(f), msg, f)
+    assert not r.passed and any("figures" in p for p in r.problems)
+
+
+def test_config_files_are_read_as_utf8_on_every_os():
+    """On Windows, Python's default text encoding is cp1252, which garbles '€' unless UTF-8 is explicit."""
+    import yaml
+
+    root = Path(__file__).resolve().parents[1]
+    spec = yaml.safe_load((root / "config" / "golden_questions.yaml").read_text(encoding="utf-8"))
+    extras = [b.get("message_extra", "") for b in spec["bad_drafts"]]
+    assert any("€50k" in e for e in extras)
+    assert any("für" in c["request"] for c in spec["cases"])
+    raw = (root / "config" / "golden_questions.yaml").read_bytes()
+    assert "€" not in raw.decode("cp1252")   # what Windows saw before the fix: the '€' was lost
+
+
 def test_templates_pass_their_own_guardrails():
     for invite in (True, False):
         for ideas in (True, False):
@@ -149,7 +171,7 @@ def test_full_run_pauses_for_review_then_approves_and_logs(copilot, tmp_path):
     assert not (tmp_path / "approved.jsonl").exists()          # nothing approved before review
     done = copilot.review(tid, "approve", advisor="test")
     assert done["status"] == "approved"
-    assert "C00001" in (tmp_path / "approved.jsonl").read_text()
+    assert "C00001" in (tmp_path / "approved.jsonl").read_text(encoding="utf-8")
 
 
 def test_edited_draft_is_checked_again(copilot):

@@ -127,7 +127,7 @@ class _LLMNoteWriter:
         self.cache_path.parent.mkdir(parents=True, exist_ok=True)
         self.cache = {}
         if self.cache_path.exists():
-            for line in self.cache_path.read_text().splitlines():
+            for line in self.cache_path.read_text(encoding="utf-8").splitlines():
                 row = json.loads(line)
                 self.cache[row["key"]] = row["text"]
 
@@ -146,7 +146,7 @@ class _LLMNoteWriter:
                                           messages=[{"role": "user", "content": prompt}])
         text = msg.content[0].text.strip()
         self.cache[key] = text
-        with self.cache_path.open("a") as f:
+        with self.cache_path.open("a", encoding="utf-8") as f:
             f.write(json.dumps({"key": key, "text": text}) + "\n")
         return text
 

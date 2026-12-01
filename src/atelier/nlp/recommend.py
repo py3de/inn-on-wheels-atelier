@@ -16,7 +16,7 @@ from .classify import THEMES
 
 
 def load_catalogue(path: str | Path = "config/bespoke_catalogue.yaml") -> pd.DataFrame:
-    raw = yaml.safe_load(Path(path).read_text())
+    raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     rows = [{"theme": theme, **item} for theme, items in raw.items() for item in items]
     cat = pd.DataFrame(rows)
     unknown = set(cat["theme"]) - set(THEMES)

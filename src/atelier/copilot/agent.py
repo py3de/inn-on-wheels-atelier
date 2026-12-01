@@ -170,7 +170,7 @@ class Copilot:
 
     def _log_approved(self, s: State, message: str, decision: dict):
         self.approved_log.parent.mkdir(parents=True, exist_ok=True)
-        with self.approved_log.open("a") as f:
+        with self.approved_log.open("a", encoding="utf-8") as f:
             f.write(json.dumps({"time": datetime.now(timezone.utc).isoformat(), "client_id": s["client_id"],
                                 "advisor": decision.get("advisor", "unknown"), "edited": decision.get("action") == "edit",
                                 "message": message}) + "\n")

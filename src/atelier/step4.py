@@ -240,7 +240,7 @@ def main(argv=None):
         "recommendations": {"clients": int(briefs["client_id"].nunique()),
                             "theme_in_true_top2": float(briefs["theme_in_true_top2"].mean())},
     }
-    (out / "metrics.json").write_text(json.dumps(metrics, indent=2))
+    (out / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     bench.to_csv(out / "theme_benchmark.csv", index=False)
     cm.to_csv(out / "zero_shot_confusion.csv")
     prof.reset_index().to_csv(out / "client_taste_profiles.csv", index=False)

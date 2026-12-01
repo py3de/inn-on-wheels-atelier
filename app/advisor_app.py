@@ -131,8 +131,8 @@ with tab_copilot:
 with tab_portfolio:
     m3, m4 = Path("reports/step3/metrics.json"), Path("reports/step4/metrics.json")
     if m3.exists():
-        g = json.loads(m3.read_text())["uplift"]["gain_eur_top20"]
-        a = json.loads(m3.read_text())["ate"]
+        g = json.loads(m3.read_text(encoding="utf-8"))["uplift"]["gain_eur_top20"]
+        a = json.loads(m3.read_text(encoding="utf-8"))["ate"]
         c1, c2, c3 = st.columns(3)
         c1.metric("Effect of a visit (AIPW)", f"{a['aipw']['pct_effect']:+.1%}", f"naive {a['naive']['pct_effect']:+.1%}",
                   delta_color="off")
@@ -145,12 +145,12 @@ with tab_portfolio:
         st.subheader("Top 20% of upcoming orders by expected extra euros")
         st.dataframe(pd.read_csv(invite_path), hide_index=True, width="stretch")
     if m4.exists():
-        st.caption(f"Taste themes read from notes with {json.loads(m4.read_text())['embedder']} (step 4).")
+        st.caption(f"Taste themes read from notes with {json.loads(m4.read_text(encoding="utf-8"))['embedder']} (step 4).")
 
 # ------------------------------------------------------------------ log
 with tab_log:
     if APPROVED.exists():
-        log = pd.DataFrame([json.loads(x) for x in APPROVED.read_text().splitlines()])
+        log = pd.DataFrame([json.loads(x) for x in APPROVED.read_text(encoding="utf-8").splitlines()])
         st.dataframe(log.sort_values("time", ascending=False), hide_index=True, width="stretch")
     else:
         st.info("No approved drafts yet.")
